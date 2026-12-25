@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# crackstuff.ai website
 
-## Getting Started
-
-First, run the development server:
+Marketing site: Next.js, shadcn, Motion, React Three Fiber.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before deploying, set `NEXT_PUBLIC_APP_URL` (where the app runs) and `NEXT_PUBLIC_SITE_URL` (this site); see `.env.example`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo video
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`public/demo.mp4` is recorded from the real app with scripted interviewer speech and a made-up candidate.
 
-## Learn More
+To re-record, start the app on port 54173, then:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm i --no-save playwright sharp ffmpeg-static
+npx playwright install chromium
+node scripts/capture.js && node scripts/render.js
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If `ffmpeg-static` skips its download, run `node node_modules/ffmpeg-static/install.js`. Answers are live model output, so check each take before publishing.

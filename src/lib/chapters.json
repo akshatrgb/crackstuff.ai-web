@@ -1,0 +1,22 @@
+[
+ {
+  "id": "setup",
+  "label": "Set up",
+  "start": 0
+ },
+ {
+  "id": "listen",
+  "label": "Live answers",
+  "start": 9
+ },
+ {
+  "id": "code",
+  "label": "Coding",
+  "start": 19.5
+ },
+ {
+  "id": "history",
+  "label": "History",
+  "start": 30
+ }
+]
