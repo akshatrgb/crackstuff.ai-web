@@ -1,6 +1,5 @@
 import { Camera, FileText, Keyboard, Languages, Layers, Mic, MonitorUp, PictureInPicture2 } from "lucide-react";
 import Image from "next/image";
-import { Card } from "@/components/ui/card";
 import { Heading, Reveal } from "./reveal";
 
 function OverlayArt() {
@@ -35,14 +34,15 @@ function ExportArt() {
   );
 }
 
-const FEATURES: { icon: typeof Layers; title: string; text: string; span?: string; art?: React.ReactNode }[] = [
-  { icon: Layers, title: "Floating desktop overlay", text: "Three see-through panels that stay on top of your meeting without taking keyboard focus. Built for macOS.", span: "lg:col-span-2", art: <OverlayArt /> },
-  { icon: FileText, title: "Your resume, your answers", text: "Upload PDF or text, add the job description, and swap either one mid-call." },
-  { icon: Camera, title: "Solve what's on screen", text: "Screenshot a coding problem to get the approach, code and complexity." },
-  { icon: Languages, title: "20 languages", text: "Including Hindi, Tamil, Telugu, Spanish, Japanese and Arabic." },
-  { icon: PictureInPicture2, title: "Pop-out answers", text: "In desktop Chrome, keep answers in an always-on-top window above Zoom or Meet." },
-  { icon: Mic, title: "Mock interviews", text: "An AI interviewer asks out loud, then scores your spoken or typed answers." },
-  { icon: MonitorUp, title: "Export the call", text: "Sessions stay in your browser. Download any transcript as Markdown.", span: "sm:col-span-2", art: <ExportArt /> },
+// Bento: tile size says how much a feature matters. `glow` is the colour seen through the glass.
+const FEATURES: { icon: typeof Layers; title: string; text: string; span: string; glow: string; art?: React.ReactNode }[] = [
+  { icon: Layers, title: "Floating desktop overlay", text: "Three see-through panels that stay on top of your meeting without taking keyboard focus. Built for macOS.", span: "sm:col-span-2 lg:row-span-2", glow: "bg-violet-brand", art: <OverlayArt /> },
+  { icon: FileText, title: "Your resume, your answers", text: "Upload PDF or text, add the job description, and swap either one mid-call.", span: "lg:col-span-2", glow: "bg-live" },
+  { icon: Camera, title: "Solve what's on screen", text: "Screenshot a coding problem to get the approach, code and complexity.", span: "", glow: "bg-[#ff7a59]" },
+  { icon: Languages, title: "20 languages", text: "Including Hindi, Tamil, Telugu, Spanish, Japanese and Arabic.", span: "", glow: "bg-[#ffd84d]" },
+  { icon: PictureInPicture2, title: "Pop-out answers", text: "In desktop Chrome, keep answers in an always-on-top window above Zoom or Meet.", span: "", glow: "bg-[#4dc3ff]" },
+  { icon: Mic, title: "Mock interviews", text: "An AI interviewer asks out loud, then scores your spoken or typed answers.", span: "", glow: "bg-[#ff5fa2]" },
+  { icon: MonitorUp, title: "Export the call", text: "Sessions stay in your browser. Download any transcript as Markdown.", span: "sm:col-span-2", glow: "bg-violet-brand", art: <ExportArt /> },
 ];
 
 const KEYS = [
@@ -56,19 +56,22 @@ export function Features() {
   return (
     <section id="features" className="px-4 py-24">
       <Heading eyebrow="Features" title="Everything for the call, nothing in the way" />
-      <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto mt-12 grid max-w-6xl auto-rows-[minmax(13rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {FEATURES.map((f, i) => (
           <Reveal key={f.title} delay={(i % 3) * 0.08} className={f.span}>
-            <Card className="h-full p-6 transition hover:-translate-y-1">
-              <div className={f.art ? `grid h-full items-center gap-6 ${f.span === "sm:col-span-2" ? "sm:grid-cols-2" : "lg:grid-cols-2"}` : "h-full"}>
+            <article className="group relative h-full overflow-hidden rounded-[1.75rem]">
+              <span className={`absolute -top-10 -right-8 size-40 rounded-full opacity-35 blur-2xl transition-transform duration-700 group-hover:scale-150 ${f.glow}`} aria-hidden />
+              <div className="relative flex h-full flex-col justify-between gap-6 rounded-[1.75rem] border border-white/12 bg-white/[0.045] p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-xl">
                 <div className="space-y-3">
-                  <f.icon className="size-6 text-violet-brand" />
-                  <h3 className="text-lg font-bold">{f.title}</h3>
+                  <span className="clay clay-dark size-12 min-h-0! rounded-2xl! p-0!">
+                    <f.icon className="size-5" />
+                  </span>
+                  <h3 className={`font-bold ${f.span.includes("row-span") ? "text-2xl sm:text-3xl" : "text-lg"}`}>{f.title}</h3>
                   <p className="text-sm text-muted-foreground">{f.text}</p>
                 </div>
                 {f.art}
               </div>
-            </Card>
+            </article>
           </Reveal>
         ))}
       </div>
@@ -82,7 +85,7 @@ export function Features() {
               <div key={k} className="flex items-center justify-between gap-4 py-3">
                 <dt className="text-muted-foreground">{v}</dt>
                 <dd>
-                  <kbd className="glass rounded-md px-2.5 py-1 font-mono text-sm">{k}</kbd>
+                  <kbd className="key inline-block rounded-lg px-3 py-1.5 font-mono text-sm">{k}</kbd>
                 </dd>
               </div>
             ))}

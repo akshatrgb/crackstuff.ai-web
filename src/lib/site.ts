@@ -7,3 +7,10 @@ export const NAV = [
   { href: "#features", label: "Features" },
   { href: "#faq", label: "FAQ" },
 ];
+
+/** Every way into a session goes through the app, which asks the visitor to sign in first. */
+export const SESSION_URL = `${APP_URL}/session/new`;
+export const SIGN_IN_URL = `${APP_URL}/api/auth/login?next=/session/new`;
+
+/** The login server sleeps when idle; set this so it can be woken before the visitor gets there. */
+export const AUTH_WAKE_URL = process.env.NEXT_PUBLIC_AUTH_URL;

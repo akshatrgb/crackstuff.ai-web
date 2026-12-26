@@ -20,7 +20,7 @@ const FACTS = [
 
 function Line({ who, tone, children, delay }: { who: string; tone: string; children: React.ReactNode; delay: number }) {
   return (
-    <motion.p initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay }} className="rounded-xl bg-muted px-3 py-2.5 text-[13px]">
+    <motion.p initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay }} className="neu rounded-xl px-3 py-2.5 text-[13px]">
       <span className={`mr-1.5 font-bold ${tone}`}>{who}</span>
       {children}
     </motion.p>
@@ -89,7 +89,7 @@ function Answering({ active }: { active: boolean }) {
           initial={active ? { opacity: 0, x: -10 } : false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 + i * 0.45 }}
-          className="rounded-xl bg-muted px-3 py-2.5 text-[13px]"
+          className="neu rounded-xl px-3 py-2.5 text-[13px]"
         >
           {t}
         </motion.p>
@@ -133,14 +133,14 @@ export function How() {
             {STEPS.map((s, i) => (
               <span
                 key={s.title}
-                className={`relative mx-auto grid size-10 place-items-center rounded-full border bg-background font-mono text-sm transition-colors ${i <= active ? "border-violet-brand text-foreground" : "text-muted-foreground"}`}
+                className={`relative mx-auto grid size-12 place-items-center rounded-full font-mono text-sm transition-all ${i <= active ? "neu-in text-violet-brand" : "neu text-muted-foreground"}`}
               >
                 {i + 1}
               </span>
             ))}
           </div>
 
-          <ol className="grid gap-3 lg:grid-cols-3">
+          <ol className="grid gap-7 lg:grid-cols-3">
             {STEPS.map(({ icon: Icon, title, text, Visual }, i) => (
               <li key={title}>
                 <Reveal delay={i * 0.1} className="h-full">
@@ -150,9 +150,9 @@ export function How() {
                     onPointerLeave={() => setHeld(false)}
                     onFocus={() => { setActive(i); setHeld(true); }}
                     onBlur={() => setHeld(false)}
-                    className={`glass flex h-full flex-col rounded-3xl p-2 transition-colors duration-500 ${active === i ? "border-violet-brand/60! bg-violet-brand/8!" : ""}`}
+                    className={`neu flex h-full flex-col rounded-[2rem] p-3 transition-transform duration-500 ${active === i ? "-translate-y-2" : ""}`}
                   >
-                    <div className="flex min-h-64 flex-col justify-center gap-2.5 rounded-2xl bg-background/70 p-4">
+                    <div className="neu-in flex min-h-64 flex-col justify-center gap-2.5 rounded-3xl p-4">
                       <Visual active={inView && active === i} />
                     </div>
                     <div className="p-4">
@@ -168,11 +168,13 @@ export function How() {
             ))}
           </ol>
 
-          <Reveal className="glass mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-border! lg:grid-cols-4">
+          <Reveal className="mt-7 grid grid-cols-2 gap-5 lg:grid-cols-4">
             {FACTS.map(([n, t]) => (
-              <div key={n} className="bg-card p-5 sm:p-6">
-                <p className="gradient-text text-3xl font-bold sm:text-4xl">{n}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{t}</p>
+              <div key={n} className="neu rounded-3xl p-4 text-center sm:p-5">
+                <p className="neu-in mx-auto grid size-20 place-items-center rounded-full text-2xl font-bold sm:size-24 sm:text-3xl">
+                  <span className="gradient-text">{n}</span>
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground">{t}</p>
               </div>
             ))}
           </Reveal>
