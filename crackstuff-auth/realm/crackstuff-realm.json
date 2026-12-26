@@ -28,25 +28,6 @@
       "webOrigins": [
         "+"
       ]
-    },
-    {
-      "clientId": "crackstuff-dashboard",
-      "name": "crackstuff.ai dashboard",
-      "enabled": true,
-      "protocol": "openid-connect",
-      "publicClient": false,
-      "standardFlowEnabled": true,
-      "directAccessGrantsEnabled": false,
-      "redirectUris": [
-        "https://crackstuff-dashboard.vercel.app/*",
-        "http://localhost:54180/*"
-      ],
-      "webOrigins": [
-        "+"
-      ],
-      "attributes": {
-        "post.logout.redirect.uris": "+"
-      }
     }
   ]
 }

@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
-    "crackstuff-auth/**", "crackstuff-dashboard/**",
+    "crackstuff-auth/**",
     "scripts/**",
     // Default ignores of eslint-config-next:
     ".next/**",
