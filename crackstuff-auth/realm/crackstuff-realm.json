@@ -1,0 +1,33 @@
+{
+  "realm": "crackstuff",
+  "enabled": true,
+  "displayName": "crackstuff.ai",
+  "displayNameHtml": "crackstuff.ai",
+  "loginTheme": "crackstuff",
+  "registrationAllowed": true,
+  "rememberMe": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "passwordPolicy": "length(10) and notUsername and notEmail",
+  "sslRequired": "external",
+  "clients": [
+    {
+      "clientId": "crackstuff-web",
+      "name": "crackstuff.ai app",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "https://crackstuff-app.vercel.app/*",
+        "http://localhost:54173/*"
+      ],
+      "webOrigins": [
+        "+"
+      ]
+    }
+  ]
+}

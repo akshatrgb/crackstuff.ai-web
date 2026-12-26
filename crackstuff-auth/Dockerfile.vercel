@@ -1,0 +1,24 @@
+# Keycloak with the crackstuff login theme. Also builds with plain Docker: docker build -f Dockerfile.vercel .
+FROM quay.io/keycloak/keycloak:26.8.4 AS base
+
+# The one add-on: new users land on the sign-in page after registering.
+FROM eclipse-temurin:21-jdk AS extension
+COPY --from=base /opt/keycloak/lib/lib/main/ /kc-lib/
+COPY extension/ /src/
+RUN mkdir /out && javac -cp "/kc-lib/*" -d /out /src/src/ai/crackstuff/*.java && cp -r /src/META-INF /out/ && jar cf /crackstuff.jar -C /out .
+
+FROM base AS build
+# stateless: logins in progress are kept in the database, so any instance can finish them (Vercel runs several).
+ENV KC_DB=postgres KC_CACHE=local KC_FEATURES=stateless
+COPY themes/crackstuff /opt/keycloak/themes/crackstuff
+COPY --from=extension /crackstuff.jar /opt/keycloak/providers/crackstuff.jar
+RUN /opt/keycloak/bin/kc.sh build
+
+FROM quay.io/keycloak/keycloak:26.8.4
+COPY --from=build /opt/keycloak/ /opt/keycloak/
+COPY realm/ /opt/keycloak/data/import/
+COPY entrypoint.sh /opt/entrypoint.sh
+# Single server: without this the running container looks for cluster peers and starts ~10s slower.
+ENV PORT=8080 KC_CACHE=local
+EXPOSE 8080
+ENTRYPOINT ["/bin/bash", "/opt/entrypoint.sh"]

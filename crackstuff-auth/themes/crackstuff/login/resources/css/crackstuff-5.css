@@ -1,0 +1,138 @@
+@font-face { font-family: Atkinson; src: url("../fonts/atkinson.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --cs-bg: #09090c; --cs-panel: #111116; --cs-line: rgb(255 255 255 / 0.1); --cs-text: #f4f4f6; --cs-mist: #a3a3ad; --cs-violet: #8b7cff; --cs-green: #3ddc84; }
+
+html.login-pf, html.login-pf body { background: var(--cs-bg) !important; color: var(--cs-text); margin: 0; min-height: 100%; }
+html.login-pf body, html.login-pf body * { font-family: Atkinson, system-ui, sans-serif; box-sizing: border-box; }
+html.login-pf body .fa, html.login-pf body .fas { font-family: "Font Awesome 5 Free", FontAwesome; }
+
+/* Phones and tablets: visual header on top, form sheet below. */
+body .pf-v5-c-login { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: 0; }
+body .pf-v5-c-login__container { display: flex; flex-direction: column; flex: none; width: 100%; max-width: none; margin: 0; padding: 0; }
+body.cs-ready .pf-v5-c-login__header { display: none; }
+body .pf-v5-c-login__header { padding: 32px 16px; text-align: center; }
+body #kc-header-wrapper { color: var(--cs-text); font-size: 22px; font-weight: 800; text-transform: none; letter-spacing: 0; }
+
+html body .pf-v5-c-login__main { width: 100%; max-width: none; margin: 0; background: var(--cs-panel); border: 0; border-top: 1px solid var(--cs-line); border-radius: 28px 28px 0 0; box-shadow: 0 -24px 60px -24px rgb(139 124 255 / 0.35); animation: cs-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+html body .pf-v5-c-login__main-header { display: block; border: 0 !important; padding: 26px 24px 0; }
+body #kc-page-title { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; color: var(--cs-text); }
+body .cs-sub { margin: 6px 0 0; color: var(--cs-mist); font-size: 15px; }
+body .pf-v5-c-login__main-body { padding: 22px 24px calc(26px + env(safe-area-inset-bottom)); }
+body .pf-v5-c-login__main-footer { padding: 0; }
+body .pf-v5-c-login__main-footer:not(:has(*)) { display: none; }
+
+body :is(#kc-form-login, #kc-register-form) { display: grid; gap: 16px; width: 100%; margin: 0; }
+body :is(#kc-form-login, #kc-register-form) > * { margin: 0 !important; padding: 0 !important; }
+body :is(#kc-form-login, #kc-register-form) .pf-v5-c-form__group:not(:has(input:not([type="hidden"]), button, a)) { display: none; }
+body :is(#kc-form-login, #kc-register-form) .pf-v5-c-form__helper-text:empty { display: none; }
+body :is(#kc-form-login, #kc-register-form) .pf-v5-c-form__actions, body :is(#kc-form-login, #kc-register-form) .pf-v5-c-form__actions > * { display: block; margin: 0 !important; }
+body .pf-v5-c-form__label-text { color: var(--cs-mist); font-size: 13px; font-weight: 700; }
+
+body .pf-v5-c-form-control { display: flex; align-items: center; min-height: 54px; min-width: 0; background: rgb(255 255 255 / 0.04); border: 1px solid var(--cs-line); border-radius: 14px; transition: border-color 0.2s, box-shadow 0.2s; }
+body .pf-v5-c-form-control::before, body .pf-v5-c-form-control::after, body .pf-v5-c-button.pf-m-control::after { display: none; }
+body .pf-v5-c-form-control > :is(input, select, textarea) { flex: 1; width: 100%; min-width: 0; height: 52px; padding-inline: 16px; background: transparent; color: var(--cs-text); font-size: 16px; }
+body .pf-v5-c-form-control > input::placeholder { color: #6d6d78; }
+body .pf-v5-c-form-control > input:focus, body .pf-v5-c-form-control > input:focus-visible { outline: none; }
+body .pf-v5-c-form-control:focus-within { border-color: var(--cs-violet); box-shadow: 0 0 0 4px rgb(139 124 255 / 0.18); }
+body .pf-v5-c-form-control:has([aria-invalid="true"]) { border-color: #ff5c66; }
+body .pf-v5-c-form-control:has(#username), body .pf-v5-c-form-control:has(#password) { background-repeat: no-repeat; background-position: 16px center; background-size: 19px; }
+body .pf-v5-c-form-control:has(#username) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b96' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.500-6 8-6s6.500 2 8 6'/%3E%3C/svg%3E"); }
+body .pf-v5-c-form-control:has(#password) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b96' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.500'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); }
+body #username, body #password { padding-left: 46px; }
+body input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #1a1a20 inset; -webkit-text-fill-color: var(--cs-text); }
+
+body .pf-v5-c-input-group { display: flex; flex-wrap: nowrap; gap: 0; background: transparent; }
+body .pf-v5-c-input-group__item.pf-m-fill { flex: 1 1 0; min-width: 0; }
+body .pf-v5-c-input-group__item:not(.pf-m-fill) { flex: none; }
+body .pf-v5-c-input-group__item.pf-m-fill .pf-v5-c-form-control { border-radius: 14px 0 0 14px; border-right: 0; }
+body .pf-v5-c-button.pf-m-control { height: 100%; min-width: 54px; border: 1px solid var(--cs-line); border-left: 0; border-radius: 0 14px 14px 0; background: rgb(255 255 255 / 0.04); color: var(--cs-mist); }
+body .pf-v5-c-input-group:focus-within .pf-v5-c-form-control { border-color: var(--cs-violet); box-shadow: none; }
+body .pf-v5-c-input-group:focus-within .pf-v5-c-button.pf-m-control { border-color: var(--cs-violet); }
+
+body .pf-v5-c-button.pf-m-primary { width: 100%; min-height: 54px; margin-top: 6px; border-radius: 14px; border: 0; background: var(--cs-text); color: #101012; font-size: 16px; font-weight: 800; transition: transform 0.15s, box-shadow 0.2s, background 0.2s; }
+body .pf-v5-c-button.pf-m-primary::after { content: "→"; display: inline-block; position: static; border: 0; margin-left: 10px; transition: transform 0.2s; }
+body .pf-v5-c-button.pf-m-primary:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgb(139 124 255 / 0.75); }
+body .pf-v5-c-button.pf-m-primary:hover::after { transform: translateX(4px); }
+body a { color: #b3a8ff; }
+body :focus-visible { outline: 2px solid var(--cs-violet); outline-offset: 2px; }
+body .pf-v5-c-alert { border-radius: 12px; }
+
+/* Brand panel (added by the script). */
+.cs-brand { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow: hidden; isolation: isolate; padding: max(20px, env(safe-area-inset-top)) 20px 22px;
+  background: radial-gradient(80% 60% at 15% 0%, rgb(139 124 255 / 0.22), transparent 70%), radial-gradient(70% 55% at 100% 100%, rgb(61 220 132 / 0.12), transparent 70%), var(--cs-bg); }
+.cs-brand canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.cs-logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: var(--cs-text); }
+.cs-logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--cs-text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101012' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 10v4M8 6v12M12 3v18M16 8v8M20 10v4'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.cs-story h2 { display: none; margin: 0; font-weight: 800; color: var(--cs-text); }
+.cs-story h2 span { background: linear-gradient(95deg, #b3a8ff, var(--cs-green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cs-call { border: 1px solid var(--cs-line); border-radius: 18px; background: rgb(17 17 22 / 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 14px 16px; box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8); }
+.cs-call header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cs-mist); }
+.cs-bars { display: flex; align-items: center; gap: 3px; height: 14px; }
+.cs-bars b { width: 3px; height: 100%; border-radius: 3px; background: var(--cs-green); animation: cs-bar 1.1s ease-in-out infinite; }
+.cs-bars b:nth-child(2) { animation-delay: -0.8s; } .cs-bars b:nth-child(3) { animation-delay: -0.5s; } .cs-bars b:nth-child(4) { animation-delay: -0.9s; } .cs-bars b:nth-child(5) { animation-delay: -0.2s; }
+.cs-line { margin: 0; font-size: 14px; line-height: 1.45; color: var(--cs-text); }
+.cs-line strong { display: block; margin-bottom: 2px; font-size: 12px; color: var(--cs-violet); }
+.cs-line + .cs-line { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--cs-line); }
+.cs-line + .cs-line strong { color: var(--cs-green); }
+.cs-type { display: grid; }
+.cs-type > * { grid-area: 1 / 1; }
+.cs-type .cs-ghost { visibility: hidden; }
+
+/* Short phones: keep the form in view. */
+@media (max-width: 1023px) and (max-height: 699px) {
+  .cs-story { display: none; }
+  .cs-brand { min-height: 110px; justify-content: center; align-items: center; }
+  body .pf-v5-c-login__main-header { padding-top: 18px; }
+  body .cs-sub { display: none; }
+  body .pf-v5-c-login__main-body { padding-top: 14px; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  body :is(#kc-form-login, #kc-register-form) { gap: 12px; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body .pf-v5-c-login__main { max-width: 520px; margin: 0 auto 32px; border: 1px solid var(--cs-line); border-radius: 28px; }
+  .cs-story { width: 100%; max-width: 520px; margin: 0 auto; }
+}
+
+/* Desktop: split screen. */
+@media (min-width: 1024px) {
+  body .pf-v5-c-login { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+  .cs-brand { margin: 14px 0 14px 14px; border: 1px solid var(--cs-line); border-radius: 26px; padding: 36px clamp(32px, 4vw, 64px); }
+  .cs-story { display: flex; flex-direction: column; gap: clamp(20px, 4vh, 36px); max-width: 560px; margin-block: auto; }
+  .cs-story h2 { display: block; font-size: clamp(34px, 3.7vw, 56px); line-height: 1.07; }
+  .cs-call { padding: 20px 22px; }
+  .cs-line { font-size: 16px; }
+  .cs-foot { display: block !important; }
+  body .pf-v5-c-login__container { align-self: center; justify-self: center; max-width: 400px; padding: 32px 0; }
+  body .pf-v5-c-login__header { padding-top: 0; }
+  html body .pf-v5-c-login__main { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+  html body .pf-v5-c-login__main-header { padding: 0; }
+  body #kc-page-title { font-size: 38px; }
+  body .cs-sub { font-size: 16px; margin-top: 10px; }
+  body .pf-v5-c-login__main-body { padding: 32px 0 0; }
+}
+.cs-foot { display: none; margin: 0; font-size: 14px; color: var(--cs-mist); }
+
+@keyframes cs-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cs-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { html body .pf-v5-c-login__main, .cs-bars b { animation: none; } }
+/* Phones and tablets: full-width header, with the sheet overlapping it so there is no seam. */
+@media (max-width: 1023px) {
+  body .pf-v5-c-login { align-items: stretch; }
+  .cs-brand { width: 100%; padding-bottom: 46px; }
+  body .pf-v5-c-login__container { position: relative; z-index: 1; margin-top: -28px; }
+}
+/* Tablet: fade the header into the page so its lower edge does not show. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .cs-brand { background: radial-gradient(80% 60% at 15% 0%, rgb(139 124 255 / 0.22), transparent 70%), var(--cs-bg); }
+  .cs-brand canvas { -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+}
+/* Sign-up form and the links between the two pages. */
+body #kc-register-form .pf-v5-c-form__group:not(:has(input:not([type="hidden"]), button, a)) { display: none; }
+body #kc-register-form a { display: block; text-align: center; font-weight: 700; }
+body .pf-v5-c-form__label-required { color: var(--cs-violet); }
+body .subtitle { display: none; }
+html body .pf-v5-c-login__main-footer-band { display: block; width: 100% !important; margin: 18px 0 0; padding: 0; background: none; border: 0; text-align: center; color: var(--cs-mist); }
+body #kc-registration a { margin-left: 4px; font-weight: 800; }
+body .cs-done { margin: 0 0 16px; padding: 12px 14px; border: 1px solid rgb(61 220 132 / 0.35); border-radius: 12px; background: rgb(61 220 132 / 0.1); color: var(--cs-green); font-size: 14px; font-weight: 700; }
+@media (max-width: 1023px) {
+  body.cs-register .cs-story { display: none; }
+  body.cs-register .cs-brand { min-height: 110px; justify-content: center; align-items: center; }
+}
